@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ОТЕЦ: Культ Черного Костюма</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="intro-screen" class="overlay active">
+        <h1 class="glitch">ОТЕЦ</h1>
+        <div class="story-box">
+            <p>> Дом стал больше. Стены давят.</p>
+            <p>> Батя не спит. У него в руках фонарь, его глаза красные.</p>
+            <p>> Я видел Человека в Черном за окном... Он наблюдает.</p>
+            <p>> ЦЕЛЬ: Найти записки (чтобы понять лор), качать файлы (ПК в спальне), чинить генератор (Подвал). Доживи до 08:00.</p>
+            <p style="color: red;">> ВНИМАНИЕ: В коридоре скрипит пол. Прячься в шкафах или кровати.</p>
+        </div>
+        <button onclick="startGame()" class="action-btn">ВОЙТИ В КОШМАР</button>
+    </div>
+
+    <div id="hack-overlay" class="overlay">
+        <h2>ВЗЛОМ ДАННЫХ</h2>
+        <p>Останови ползунок в зеленой зоне!</p>
+        <p style="color: red; font-size: 12px;">Промажешь = Громкий писк!</p>
+        <div id="hack-bar-container">
+            <div id="hack-zone"></div>
+            <div id="hack-cursor"></div>
+        </div>
+        <button onclick="stopHackCursor()" class="action-btn" style="margin-top: 20px;">ОСТАНОВИТЬ</button>
+        <button onclick="closeHack()" class="action-btn" style="background: #333; margin-top: 10px;">ОТМЕНА</button>
+    </div>
+
+    <div id="note-overlay" class="overlay">
+        <div class="story-box" style="background: #ecf0f1; color: #000;">
+            <h3 style="margin-bottom: 15px; color: #000;">Найденная записка</h3>
+            <p id="note-text" style="color: #333; font-family: serif; font-size: 16px; font-style: italic;"></p>
+            <button onclick="closeNote()" class="action-btn" style="margin-top: 20px;">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="jumpscare" class="overlay">
+        <div id="scare-content">
+            <div class="scare-eye"></div>
+            <h1 class="blood">ОН ЗАБРАЛ ТЕБЯ</h1>
+        </div>
+        <button onclick="location.reload()" class="action-btn">НАЧАТЬ ЗАНОВО</button>
+    </div>
+
+    <div id="win-screen" class="overlay">
+        <h1 class="gold">ВРЕМЯ 08:00</h1>
+        <p>Солнечный свет ударил в окна. Батя упал на пол и уснул.</p>
+        <p>Данные собраны. Человек в черном исчез.</p>
+        <button onclick="location.reload()" class="action-btn" style="margin-top: 20px;">ВЫЙТИ</button>
+    </div>
+
+    <div id="game-ui" style="display: none;">
+        <div id="panic-vignette"></div> <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui-overlay">
+            <div class="top-row">
+                <div class="clock" id="game-clock">23:00</div>
+                <div class="pc-status">💻 <span id="download-percent">0</span>%</div>
+            </div>
+            <div class="bars">
+                <div class="bar-wrap"><span>🍔</span><div class="bar"><div id="hunger-bar" class="fill"></div></div></div>
+                <div class="bar-wrap"><span>💧</span><div class="bar"><div id="thirst-bar" class="fill"></div></div></div>
+                <div class="bar-wrap"><span>⚡</span><div class="bar"><div id="power-bar" class="fill"></div></div></div>
+                <div class="bar-wrap" style="margin-top: 10px;"><span>😨 ПАНИКА</span><div class="bar"><div id="panic-bar" class="fill" style="background: red; width: 0%;"></div></div></div>
+            </div>
+        </div>
+
+        <div id="status-msg"></div>
+
+        <div id="controls">
+            <div class="d-pad">
+                <button id="btn-up" class="dir-btn">▲</button>
+                <div class="d-pad-mid">
+                    <button id="btn-left" class="dir-btn">◀</button>
+                    <button id="btn-right" class="dir-btn">▶</button>
+                </div>
+                <button id="btn-down" class="dir-btn">▼</button>
+            </div>
+            <div class="actions">
+                <button id="btn-interact" class="act-btn">ВЗЯТЬ / ИСПОЛЬЗОВАТЬ</button>
+                <button id="btn-hide" class="act-btn hide-mode">СПРЯТАТЬСЯ</button>
+                <button id="btn-hack" class="act-btn" style="display: none; background: #8e44ad;">ВЗЛОМ (РИСК)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
